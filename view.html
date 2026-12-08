@@ -1,0 +1,83 @@
+﻿[AntiForgeryToken:True]
+[CSS:{cssname:"bondtrafficcontrol-view", path:"~/DesktopModules/BondTrafficControl/css/view.css"}]
+[JavaScript:{jsname:"bondtrafficcontrol-view", path:"~/DesktopModules/BondTrafficControl/js/view.js", priority:130}]
+<div class="btc" data-btc-moduleid="[ModuleContext:ModuleId]" data-btc-tabid="[ModuleContext:TabId]">
+    <div class="btc-rules"></div>
+    <!-- Melding direct boven de knoppen, zodat hij zichtbaar is na Opslaan -->
+    <div class="btc-message" role="alert" hidden></div>
+    <div class="btc-toolbar" hidden>
+        <button type="button" class="btc-btn" data-btc="add">[Resx:{key:"Toolbar.Add"}]</button>
+        <button type="button" class="btc-btn btc-btn-primary" data-btc="save">[Resx:{key:"Toolbar.Save"}]</button>
+        <button type="button" class="btc-btn btc-btn-link" data-btc="reset-stats">[Resx:{key:"Toolbar.ResetStats"}]</button>
+        <span class="btc-dirty" hidden>[Resx:{key:"Toolbar.Dirty"}]</span>
+    </div>
+
+    <details class="btc-panel btc-settings" hidden>
+        <summary>[Resx:{key:"Settings.Title"}]</summary>
+        <label class="btc-check"><input type="checkbox" class="btc-log-enabled"> [Resx:{key:"Settings.LogEnabled"}]</label>
+        <label class="btc-check"><input type="checkbox" class="btc-log-fullip"> [Resx:{key:"Settings.LogFullIp"}] <span class="btc-hint">[Resx:{key:"Settings.LogFullIpHint"}]</span></label>
+        <p class="btc-hint">[Resx:{key:"Settings.Hint"}]</p>
+    </details>
+
+    <details class="btc-panel btc-test" hidden>
+        <summary>[Resx:{key:"Test.Title"}]</summary>
+        <p class="btc-hint">[Resx:{key:"Test.Hint"}]</p>
+        <label>[Resx:{key:"Test.Url"}] <input type="text" class="btc-test-url" placeholder="[Resx:{key:"Test.UrlPlaceholder"}]"></label>
+        <label>[Resx:{key:"Test.UserAgent"}] <input type="text" class="btc-test-ua" placeholder="[Resx:{key:"Test.UserAgentPlaceholder"}]"></label>
+        <button type="button" class="btc-btn" data-btc="test">[Resx:{key:"Test.Button"}]</button>
+        <div class="btc-test-result"></div>
+    </details>
+
+    <details class="btc-panel btc-help" hidden>
+        <summary>[Resx:{key:"Help.Title"}]</summary>
+        [Resx:{key:"Help.Html"}]
+    </details>
+
+    <details class="btc-panel btc-examples" hidden>
+        <summary>[Resx:{key:"Examples.Title"}]</summary>
+        [Resx:{key:"Examples.Html"}]
+    </details>
+
+    <!-- Teksten voor view.js (het script leest ze op sleutel uit data-key) -->
+    <div class="btc-texts" hidden>
+        <span data-key="List.Empty">[Resx:{key:"List.Empty"}]</span>
+        <span data-key="Rule.Enabled">[Resx:{key:"Rule.Enabled"}]</span>
+        <span data-key="Rule.EnabledTitle">[Resx:{key:"Rule.EnabledTitle"}]</span>
+        <span data-key="Rule.NamePlaceholder">[Resx:{key:"Rule.NamePlaceholder"}]</span>
+        <span data-key="Rule.MoveUp">[Resx:{key:"Rule.MoveUp"}]</span>
+        <span data-key="Rule.MoveDown">[Resx:{key:"Rule.MoveDown"}]</span>
+        <span data-key="Rule.Delete">[Resx:{key:"Rule.Delete"}]</span>
+        <span data-key="Rule.ConfirmDelete">[Resx:{key:"Rule.ConfirmDelete"}]</span>
+        <span data-key="Rule.NoName">[Resx:{key:"Rule.NoName"}]</span>
+        <span data-key="Rule.Target">[Resx:{key:"Rule.Target"}]</span>
+        <span data-key="Rule.Action">[Resx:{key:"Rule.Action"}]</span>
+        <span data-key="Target.Url">[Resx:{key:"Target.Url"}]</span>
+        <span data-key="Target.UserAgent">[Resx:{key:"Target.UserAgent"}]</span>
+        <span data-key="Target.Host">[Resx:{key:"Target.Host"}]</span>
+        <span data-key="Action.404">[Resx:{key:"Action.404"}]</span>
+        <span data-key="Action.403">[Resx:{key:"Action.403"}]</span>
+        <span data-key="Action.410">[Resx:{key:"Action.410"}]</span>
+        <span data-key="Action.301">[Resx:{key:"Action.301"}]</span>
+        <span data-key="Action.302">[Resx:{key:"Action.302"}]</span>
+        <span data-key="Stat.Blocked">[Resx:{key:"Stat.Blocked"}]</span>
+        <span data-key="Stat.Redirected">[Resx:{key:"Stat.Redirected"}]</span>
+        <span data-key="Stat.NeverBlocked">[Resx:{key:"Stat.NeverBlocked"}]</span>
+        <span data-key="Stat.NeverRedirected">[Resx:{key:"Stat.NeverRedirected"}]</span>
+        <span data-key="Redirect.LabelHost">[Resx:{key:"Redirect.LabelHost"}]</span>
+        <span data-key="Redirect.LabelUrl">[Resx:{key:"Redirect.LabelUrl"}]</span>
+        <span data-key="Redirect.PlaceholderHost">[Resx:{key:"Redirect.PlaceholderHost"}]</span>
+        <span data-key="Redirect.PlaceholderUrl">[Resx:{key:"Redirect.PlaceholderUrl"}]</span>
+        <span data-key="Field.Patterns">[Resx:{key:"Field.Patterns"}]</span>
+        <span data-key="Field.Domains">[Resx:{key:"Field.Domains"}]</span>
+        <span data-key="Field.Exceptions">[Resx:{key:"Field.Exceptions"}]</span>
+        <span data-key="Field.Hosts">[Resx:{key:"Field.Hosts"}]</span>
+        <span data-key="Msg.Saved">[Resx:{key:"Msg.Saved"}]</span>
+        <span data-key="Msg.ConfirmReset">[Resx:{key:"Msg.ConfirmReset"}]</span>
+        <span data-key="Msg.HostOnly">[Resx:{key:"Msg.HostOnly"}]</span>
+        <span data-key="Msg.LoadFailed">[Resx:{key:"Msg.LoadFailed"}]</span>
+        <span data-key="Test.Tested">[Resx:{key:"Test.Tested"}]</span>
+        <span data-key="Test.Allowed">[Resx:{key:"Test.Allowed"}]</span>
+        <span data-key="Test.Blocked">[Resx:{key:"Test.Blocked"}]</span>
+        <span data-key="Test.Redirected">[Resx:{key:"Test.Redirected"}]</span>
+    </div>
+</div>

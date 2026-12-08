@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Toolbar.Add" xml:space="preserve">
+    <value>+ Add rule</value>
+  </data>
+  <data name="Toolbar.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Toolbar.ResetStats" xml:space="preserve">
+    <value>Reset counters</value>
+  </data>
+  <data name="Toolbar.Dirty" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Settings.LogEnabled" xml:space="preserve">
+    <value>Log every blocked or redirected request</value>
+  </data>
+  <data name="Settings.LogFullIp" xml:space="preserve">
+    <value>Store full IP addresses</value>
+  </data>
+  <data name="Settings.LogFullIpHint" xml:space="preserve">
+    <value>(otherwise without the last part, e.g. 85.144.12.0; a full IP address is personal data under the GDPR)</value>
+  </data>
+  <data name="Settings.Hint" xml:space="preserve">
+    <value>One file per day in &lt;code&gt;Portals/_default/Logs/BondTrafficControl/&lt;/code&gt; (&lt;code&gt;traffic&lt;em&gt;date&lt;/em&gt;.resources&lt;/code&gt;, in the same format as DNN's own log; open it with Notepad). The last 30 days are kept, at most 50 MB per day. Changes apply after &lt;strong&gt;Save&lt;/strong&gt;.</value>
+  </data>
+  <data name="Test.Title" xml:space="preserve">
+    <value>Test: is this request blocked or redirected?</value>
+  </data>
+  <data name="Test.Hint" xml:space="preserve">
+    <value>Tests the rules as they are on screen now, also when they have not been saved yet.</value>
+  </data>
+  <data name="Test.Url" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Test.UrlPlaceholder" xml:space="preserve">
+    <value>/wordpress/wp-login.php  or  https://www.example.com/agenda</value>
+  </data>
+  <data name="Test.UserAgent" xml:space="preserve">
+    <value>User agent</value>
+  </data>
+  <data name="Test.UserAgentPlaceholder" xml:space="preserve">
+    <value>leave empty for your own browser</value>
+  </data>
+  <data name="Test.Button" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Help.Title" xml:space="preserve">
+    <value>How do I write a pattern?</value>
+  </data>
+  <data name="Help.Html" xml:space="preserve">
+    <value>&lt;ul&gt;
+    &lt;li&gt;One pattern per line. Case does not matter. Lines starting with &lt;code&gt;#&lt;/code&gt; are comments.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Plain text&lt;/strong&gt; matches if it occurs anywhere: &lt;code&gt;/wp-&lt;/code&gt; matches &lt;code&gt;/wp-login.php&lt;/code&gt; and &lt;code&gt;/blog/wp-admin&lt;/code&gt;.&lt;/li&gt;
+    &lt;li&gt;A &lt;strong&gt;wildcard&lt;/strong&gt; with &lt;code&gt;*&lt;/code&gt; and &lt;code&gt;?&lt;/code&gt; must cover the whole address: &lt;code&gt;*.php&lt;/code&gt;, &lt;code&gt;/wordpress/*&lt;/code&gt;.&lt;/li&gt;
+    &lt;li&gt;A &lt;strong&gt;regular expression&lt;/strong&gt; starts with &lt;code&gt;regex:&lt;/code&gt;: &lt;code&gt;regex:^/(wordpress|wp)(/|$)&lt;/code&gt; matches &lt;code&gt;/wordpress&lt;/code&gt; and everything below it, but not &lt;code&gt;/wordpresstips&lt;/code&gt;.&lt;/li&gt;
+    &lt;li&gt;For &lt;em&gt;Address&lt;/em&gt; only the path is checked, without domain and query string. For &lt;em&gt;User agent&lt;/em&gt; the visitor's user agent.&lt;/li&gt;
+    &lt;li&gt;For &lt;em&gt;Domain&lt;/em&gt; the domain name is checked. &lt;code&gt;example.com&lt;/code&gt; also applies to &lt;code&gt;www.example.com&lt;/code&gt;, but not to &lt;code&gt;oldexample.com&lt;/code&gt;. Enter only the domain name, without &lt;code&gt;http://&lt;/code&gt; or a path. The domain must be bound to this site in IIS.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Redirecting&lt;/strong&gt; (301 permanent, 302 temporary) is possible for rules on &lt;em&gt;Domain&lt;/em&gt; and on &lt;em&gt;Address&lt;/em&gt;. For an address rule the target may also be a page on this site (&lt;code&gt;/new-page&lt;/code&gt;). Put &lt;code&gt;{path}&lt;/code&gt; in the target to keep the path: &lt;code&gt;https://www.new.com/{path}&lt;/code&gt;. A target that would itself match the rule is refused (loop).&lt;/li&gt;
+    &lt;li&gt;Exceptions work the same way: if one matches, the rule does not apply.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Only for domains&lt;/strong&gt; (for rules on address or user agent): the rule then only applies on those sites. This way &lt;code&gt;/tttt&lt;/code&gt; on &lt;code&gt;domaina.com&lt;/code&gt; and on &lt;code&gt;domainb.com&lt;/code&gt; can each go to a different address: create two rules with the same pattern and a different domain. Test with a full address, such as &lt;code&gt;https://domaina.com/tttt&lt;/code&gt;.&lt;/li&gt;
+    &lt;li&gt;Rules are checked from top to bottom; the first one that matches decides what happens.&lt;/li&gt;
+    &lt;li&gt;They apply to all sites in this DNN installation, immediately after saving.&lt;/li&gt;
+    &lt;li&gt;Redirecting HTTP to HTTPS does not belong here: leave that to IIS or to DNN's SSL setting.&lt;/li&gt;
+&lt;/ul&gt;</value>
+  </data>
+  <data name="Examples.Title" xml:space="preserve">
+    <value>Examples</value>
+  </data>
+  <data name="Examples.Html" xml:space="preserve">
+    <value>&lt;p class="btc-hint"&gt;Copy what you need and check it afterwards with the test panel. Leave fields that are not mentioned empty.&lt;/p&gt;
+
+&lt;h4&gt;Blocking&lt;/h4&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;WordPress scans&lt;/h5&gt;
+    &lt;p&gt;Scanners look for WordPress on every site. On a DNN site that only produces 404 entries.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;Address&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;404 Not found&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patterns&lt;/th&gt;&lt;td&gt;&lt;code&gt;regex:^/(wordpress|wp|wp-admin|wp-content|wp-includes)(/|$)&lt;/code&gt;&lt;br&gt;&lt;code&gt;/wp-login.php&lt;/code&gt;&lt;br&gt;&lt;code&gt;/xmlrpc.php&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Matches &lt;code&gt;/wordpress/wp-login.php&lt;/code&gt;, &lt;code&gt;/wp-content/x.js&lt;/code&gt; and &lt;code&gt;/blog/wp-login.php&lt;/code&gt;. Not: &lt;code&gt;/wordpress-tips&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Sensitive files&lt;/h5&gt;
+    &lt;p&gt;Attempts to fetch passwords, source code or backups.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;Address&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;404 Not found&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patterns&lt;/th&gt;&lt;td&gt;&lt;code&gt;/.env&lt;/code&gt;&lt;br&gt;&lt;code&gt;/.git&lt;/code&gt;&lt;br&gt;&lt;code&gt;*.bak&lt;/code&gt;&lt;br&gt;&lt;code&gt;*.sql&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Matches &lt;code&gt;/.env&lt;/code&gt; and &lt;code&gt;/backup/site.bak&lt;/code&gt;. Not: &lt;code&gt;/en/environment&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;File types DNN does not use&lt;/h5&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;Address&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;404 Not found&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patterns&lt;/th&gt;&lt;td&gt;&lt;code&gt;*.php&lt;/code&gt;&lt;br&gt;&lt;code&gt;*.asp&lt;/code&gt;&lt;br&gt;&lt;code&gt;*.cgi&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Matches &lt;code&gt;/info.php&lt;/code&gt; and &lt;code&gt;/default.asp&lt;/code&gt;. Not: &lt;code&gt;/Default.aspx&lt;/code&gt;, because a wildcard must cover the whole address.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;All XML files except the sitemap&lt;/h5&gt;
+    &lt;p&gt;Shows how an exception works.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;Address&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;404 Not found&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patterns&lt;/th&gt;&lt;td&gt;&lt;code&gt;*.xml&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Exceptions&lt;/th&gt;&lt;td&gt;&lt;code&gt;/sitemap.xml&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Matches &lt;code&gt;/feed.xml&lt;/code&gt;. Not: &lt;code&gt;/sitemap.xml&lt;/code&gt;. Without the exception the safety net refuses this rule.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;AI bots&lt;/h5&gt;
+    &lt;p&gt;Crawlers that use your texts for AI models. Search engines are let through.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;User agent&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;403 Forbidden&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patterns&lt;/th&gt;&lt;td&gt;&lt;code&gt;GPTBot&lt;/code&gt;&lt;br&gt;&lt;code&gt;ClaudeBot&lt;/code&gt;&lt;br&gt;&lt;code&gt;CCBot&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Exceptions&lt;/th&gt;&lt;td&gt;&lt;code&gt;Googlebot&lt;/code&gt;&lt;br&gt;&lt;code&gt;bingbot&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Matches GPTBot. Not: Googlebot or a regular browser.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Known hacking tools&lt;/h5&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;User agent&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;403 Forbidden&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patterns&lt;/th&gt;&lt;td&gt;&lt;code&gt;sqlmap&lt;/code&gt;&lt;br&gt;&lt;code&gt;Nikto&lt;/code&gt;&lt;br&gt;&lt;code&gt;zgrab&lt;/code&gt;&lt;br&gt;&lt;code&gt;masscan&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Do not add generic names such as &lt;code&gt;python&lt;/code&gt; or &lt;code&gt;curl&lt;/code&gt;: they are also used by regular integrations and monitoring.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Page that is permanently gone&lt;/h5&gt;
+    &lt;p&gt;With 410 Google knows the page will not come back and removes it from the search results faster than with 404.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;Address&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;410 Gone&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patterns&lt;/th&gt;&lt;td&gt;&lt;code&gt;regex:^/products/old-series(/|$)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Matches &lt;code&gt;/products/old-series&lt;/code&gt; and everything below it.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Unknown domain pointing to your server&lt;/h5&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;Domain&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;410 Gone&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Domains&lt;/th&gt;&lt;td&gt;&lt;code&gt;spamdomain.example&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;h4&gt;Redirecting&lt;/h4&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Old company name to the new site&lt;/h5&gt;
+    &lt;p&gt;All pages of the old domain go to the same page on the new domain.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;Domain&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;Redirect: 301 Permanent&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Domains&lt;/th&gt;&lt;td&gt;&lt;code&gt;oldcompanyname.com&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Redirect to&lt;/th&gt;&lt;td&gt;&lt;code&gt;https://www.newcompanyname.com/{path}&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;&lt;code&gt;www.oldcompanyname.com/contact&lt;/code&gt; goes to &lt;code&gt;https://www.newcompanyname.com/contact&lt;/code&gt;. Without &lt;code&gt;{path}&lt;/code&gt; everything goes to the home page.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Short campaign address on one site&lt;/h5&gt;
+    &lt;p&gt;An easy address for a flyer, temporarily pointing to the campaign page.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;Address&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;Redirect: 302 Temporary&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patterns&lt;/th&gt;&lt;td&gt;&lt;code&gt;regex:^/offer$&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Redirect to&lt;/th&gt;&lt;td&gt;&lt;code&gt;/en/offers/christmas-2026&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Only for domains&lt;/th&gt;&lt;td&gt;&lt;code&gt;domaina.com&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;&lt;code&gt;domaina.com/offer&lt;/code&gt; goes to the campaign page. Not: &lt;code&gt;domaina.com/offers&lt;/code&gt;, or &lt;code&gt;/offer&lt;/code&gt; on another site.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Blog moved to its own subdomain&lt;/h5&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;Address&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;Redirect: 301 Permanent&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patterns&lt;/th&gt;&lt;td&gt;&lt;code&gt;regex:^/blog(/|$)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Redirect to&lt;/th&gt;&lt;td&gt;&lt;code&gt;https://blog.domaina.com/{path}&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Only for domains&lt;/th&gt;&lt;td&gt;&lt;code&gt;domaina.com&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;&lt;code&gt;domaina.com/blog/article-1&lt;/code&gt; goes to &lt;code&gt;https://blog.domaina.com/blog/article-1&lt;/code&gt;. &lt;code&gt;{path}&lt;/code&gt; keeps the whole path, including &lt;code&gt;blog/&lt;/code&gt;. Not: &lt;code&gt;/blogger&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Same address, a different target per site&lt;/h5&gt;
+    &lt;p&gt;Create two rules with the same pattern, each with its own domain and target.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;td&gt;&lt;strong&gt;Rule 1&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Rule 2&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;Address&lt;/td&gt;&lt;td&gt;Address&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Action&lt;/th&gt;&lt;td&gt;Redirect: 302&lt;/td&gt;&lt;td&gt;Redirect: 302&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patterns&lt;/th&gt;&lt;td&gt;&lt;code&gt;regex:^/tttt(/|$)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;regex:^/tttt(/|$)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Redirect to&lt;/th&gt;&lt;td&gt;&lt;code&gt;https://www.nu.nl&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;https://www.example.com&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Only for domains&lt;/th&gt;&lt;td&gt;&lt;code&gt;domaina.com&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;domainb.com&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>There are no rules yet. Add one with "+ Add rule".</value>
+  </data>
+  <data name="Rule.Enabled" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Rule.EnabledTitle" xml:space="preserve">
+    <value>Rule on or off</value>
+  </data>
+  <data name="Rule.NamePlaceholder" xml:space="preserve">
+    <value>Name of the rule</value>
+  </data>
+  <data name="Rule.MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Rule.MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Rule.Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Rule.ConfirmDelete" xml:space="preserve">
+    <value>Delete rule "{0}"?</value>
+  </data>
+  <data name="Rule.NoName" xml:space="preserve">
+    <value>(no name)</value>
+  </data>
+  <data name="Rule.Target" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Rule.Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Target.Url" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Target.UserAgent" xml:space="preserve">
+    <value>User agent</value>
+  </data>
+  <data name="Target.Host" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="Action.404" xml:space="preserve">
+    <value>404 Not found</value>
+  </data>
+  <data name="Action.403" xml:space="preserve">
+    <value>403 Forbidden</value>
+  </data>
+  <data name="Action.410" xml:space="preserve">
+    <value>410 Gone</value>
+  </data>
+  <data name="Action.301" xml:space="preserve">
+    <value>Redirect: 301 Permanent</value>
+  </data>
+  <data name="Action.302" xml:space="preserve">
+    <value>Redirect: 302 Temporary</value>
+  </data>
+  <data name="Stat.Blocked" xml:space="preserve">
+    <value>Blocked {0}×, last {1}</value>
+  </data>
+  <data name="Stat.Redirected" xml:space="preserve">
+    <value>Redirected {0}×, last {1}</value>
+  </data>
+  <data name="Stat.NeverBlocked" xml:space="preserve">
+    <value>Not blocked anything yet</value>
+  </data>
+  <data name="Stat.NeverRedirected" xml:space="preserve">
+    <value>Not redirected anything yet</value>
+  </data>
+  <data name="Redirect.LabelHost" xml:space="preserve">
+    <value>Redirect to (full address; {path} = the requested path)</value>
+  </data>
+  <data name="Redirect.LabelUrl" xml:space="preserve">
+    <value>Redirect to (full address or /page on this site; {path} = the requested path)</value>
+  </data>
+  <data name="Redirect.PlaceholderHost" xml:space="preserve">
+    <value>https://www.example.com/{path}</value>
+  </data>
+  <data name="Redirect.PlaceholderUrl" xml:space="preserve">
+    <value>/new-page  or  https://www.example.com/{path}</value>
+  </data>
+  <data name="Field.Patterns" xml:space="preserve">
+    <value>Patterns (one per line)</value>
+  </data>
+  <data name="Field.Domains" xml:space="preserve">
+    <value>Domains (one per line)</value>
+  </data>
+  <data name="Field.Exceptions" xml:space="preserve">
+    <value>Exceptions (one per line)</value>
+  </data>
+  <data name="Field.Hosts" xml:space="preserve">
+    <value>Only for domains (one per line; empty = all sites)</value>
+  </data>
+  <data name="Msg.Saved" xml:space="preserve">
+    <value>The rules have been saved and apply immediately.</value>
+  </data>
+  <data name="Msg.ConfirmReset" xml:space="preserve">
+    <value>Reset all counters to zero?</value>
+  </data>
+  <data name="Msg.HostOnly" xml:space="preserve">
+    <value>Only superusers can manage the rules.</value>
+  </data>
+  <data name="Msg.LoadFailed" xml:space="preserve">
+    <value>The rules could not be loaded: {0}</value>
+  </data>
+  <data name="Test.Tested" xml:space="preserve">
+    <value>(tested: domain {0}, path {1})</value>
+  </data>
+  <data name="Test.Allowed" xml:space="preserve">
+    <value>Let through: no rule matches.</value>
+  </data>
+  <data name="Test.Blocked" xml:space="preserve">
+    <value>Blocked by "{0}" ({1}).</value>
+  </data>
+  <data name="Test.Redirected" xml:space="preserve">
+    <value>Redirected by "{0}" ({1}) to {2}.</value>
+  </data>
+  <data name="Kind.Pattern" xml:space="preserve">
+    <value>pattern</value>
+  </data>
+  <data name="Kind.Exception" xml:space="preserve">
+    <value>exception</value>
+  </data>
+  <data name="Err.EmptyRegex" xml:space="preserve">
+    <value>There is no expression after "regex:".</value>
+  </data>
+  <data name="Err.UnknownAction" xml:space="preserve">
+    <value>Rule "{0}": unknown action "{1}".</value>
+  </data>
+  <data name="Err.RedirectNotForUserAgent" xml:space="preserve">
+    <value>Rule "{0}": redirecting is only possible for rules on domain or address.</value>
+  </data>
+  <data name="Err.RedirectTargetHost" xml:space="preserve">
+    <value>Rule "{0}": enter a full address to redirect to, starting with http:// or https://.</value>
+  </data>
+  <data name="Err.RedirectTargetUrl" xml:space="preserve">
+    <value>Rule "{0}": enter an address to redirect to: a full address (https://...) or a page on this site (/page).</value>
+  </data>
+  <data name="Err.NoPatterns" xml:space="preserve">
+    <value>Rule "{0}" has no patterns. Add at least one or switch the rule off.</value>
+  </data>
+  <data name="Err.Loop" xml:space="preserve">
+    <value>Rule "{0}": the target {1} matches the rule itself; that would cause an endless loop.</value>
+  </data>
+  <data name="Err.NotADomain" xml:space="preserve">
+    <value>Rule "{0}": "{1}" is not a domain name. Enter only the domain (e.g. www.example.com), without http:// or a path. To match a path on one domain, use a rule on Address with "Only for domains".</value>
+  </data>
+  <data name="Err.NotADomainHosts" xml:space="preserve">
+    <value>Rule "{0}": "{1}" under "Only for domains" is not a domain name. Enter one domain per line, e.g. www.example.com.</value>
+  </data>
+  <data name="Err.InvalidPattern" xml:space="preserve">
+    <value>Rule "{0}": invalid {1} "{2}": {3}</value>
+  </data>
+  <data name="Safety.OnHost" xml:space="preserve">
+    <value> on {0}</value>
+  </data>
+  <data name="Safety.LoopOwnSite" xml:space="preserve">
+    <value>Rule "{0}" redirects to {1} on this site, which matches the rule itself; that would cause an endless loop.</value>
+  </data>
+  <data name="Safety.PathBlock" xml:space="preserve">
+    <value>Rule "{0}" would block {1}{2}. That address must stay reachable; add an exception or make the pattern more specific.</value>
+  </data>
+  <data name="Safety.PathRedirect" xml:space="preserve">
+    <value>Rule "{0}" would redirect {1}{2}. That address must stay reachable; add an exception or make the pattern more specific.</value>
+  </data>
+  <data name="Safety.AgentBlock" xml:space="preserve">
+    <value>Rule "{0}" would block regular visitors or search engines ({1}){2}. Make the pattern more specific or add an exception.</value>
+  </data>
+  <data name="Safety.AgentRedirect" xml:space="preserve">
+    <value>Rule "{0}" would redirect regular visitors or search engines ({1}){2}. Make the pattern more specific or add an exception.</value>
+  </data>
+  <data name="Safety.HostTooBroadBlock" xml:space="preserve">
+    <value>Rule "{0}" would block any domain (e.g. {1}). Enter specific domain names.</value>
+  </data>
+  <data name="Safety.HostTooBroadRedirect" xml:space="preserve">
+    <value>Rule "{0}" would redirect any domain (e.g. {1}). Enter specific domain names.</value>
+  </data>
+  <data name="Safety.OwnHostBlock" xml:space="preserve">
+    <value>Rule "{0}" would block the domain you are working on now ({1}). Then you could no longer reach this screen.</value>
+  </data>
+  <data name="Safety.OwnHostRedirect" xml:space="preserve">
+    <value>Rule "{0}" would redirect the domain you are working on now ({1}). Then you could no longer reach this screen.</value>
+  </data>
+  <data name="Api.LoadFailed" xml:space="preserve">
+    <value>The rules could not be loaded. See the DNN log for details.</value>
+  </data>
+  <data name="Api.NotSaved" xml:space="preserve">
+    <value>Not saved:</value>
+  </data>
+  <data name="Api.SaveFailed" xml:space="preserve">
+    <value>Saving failed. See the DNN log for details.</value>
+  </data>
+  <data name="Api.NoTestData" xml:space="preserve">
+    <value>Nothing to test.</value>
+  </data>
+  <data name="Default.CmsName" xml:space="preserve">
+    <value>Other CMSs, tools and sensitive files</value>
+  </data>
+  <data name="Default.CmsComment1" xml:space="preserve">
+    <value># CMS &amp; tools</value>
+  </data>
+  <data name="Default.CmsComment2" xml:space="preserve">
+    <value># Version control &amp; packages</value>
+  </data>
+  <data name="Default.CmsComment3" xml:space="preserve">
+    <value># Cloud and deployment configuration</value>
+  </data>
+  <data name="Default.CmsComment4" xml:space="preserve">
+    <value># Credentials &amp; system files</value>
+  </data>
+  <data name="Default.ExtName" xml:space="preserve">
+    <value>Unsupported extensions</value>
+  </data>
+  <data name="Default.AiName" xml:space="preserve">
+    <value>AI bots and scrapers</value>
+  </data>
+  <data name="Default.AiComment" xml:space="preserve">
+    <value># Never block regular search engines</value>
+  </data>
+  <data name="ModuleHelp.Text" xml:space="preserve">
+    <value>&lt;h3&gt;BondTrafficControl&lt;/h3&gt;&lt;p&gt;Blocks or redirects unwanted requests before DNN handles them.&lt;/p&gt;</value>
+  </data>
+</root>

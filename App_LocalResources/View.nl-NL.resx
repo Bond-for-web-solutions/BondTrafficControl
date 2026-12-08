@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Toolbar.Add" xml:space="preserve">
+    <value>+ Regel toevoegen</value>
+  </data>
+  <data name="Toolbar.Save" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="Toolbar.ResetStats" xml:space="preserve">
+    <value>Tellers op nul</value>
+  </data>
+  <data name="Toolbar.Dirty" xml:space="preserve">
+    <value>Niet opgeslagen wijzigingen</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>Logboek</value>
+  </data>
+  <data name="Settings.LogEnabled" xml:space="preserve">
+    <value>Elk tegengehouden of doorgestuurd verzoek loggen</value>
+  </data>
+  <data name="Settings.LogFullIp" xml:space="preserve">
+    <value>Volledige IP-adressen opslaan</value>
+  </data>
+  <data name="Settings.LogFullIpHint" xml:space="preserve">
+    <value>(anders zonder laatste deel, bv. 85.144.12.0; een volledig IP-adres is een persoonsgegeven onder de AVG)</value>
+  </data>
+  <data name="Settings.Hint" xml:space="preserve">
+    <value>Eén bestand per dag in &lt;code&gt;Portals/_default/Logs/BondTrafficControl/&lt;/code&gt; (&lt;code&gt;traffic&lt;em&gt;datum&lt;/em&gt;.resources&lt;/code&gt;, in dezelfde opmaak als DNN's eigen log; te openen met Kladblok). De laatste 30 dagen worden bewaard, maximaal 50 MB per dag. Wijzigingen gelden na &lt;strong&gt;Opslaan&lt;/strong&gt;.</value>
+  </data>
+  <data name="Test.Title" xml:space="preserve">
+    <value>Testen: wordt dit verzoek tegengehouden of doorgestuurd?</value>
+  </data>
+  <data name="Test.Hint" xml:space="preserve">
+    <value>Test de regels zoals ze nu op het scherm staan, ook als ze nog niet zijn opgeslagen.</value>
+  </data>
+  <data name="Test.Url" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="Test.UrlPlaceholder" xml:space="preserve">
+    <value>/wordpress/wp-login.php  of  https://www.voorbeeld.nl/agenda</value>
+  </data>
+  <data name="Test.UserAgent" xml:space="preserve">
+    <value>User-agent</value>
+  </data>
+  <data name="Test.UserAgentPlaceholder" xml:space="preserve">
+    <value>leeg laten voor je eigen browser</value>
+  </data>
+  <data name="Test.Button" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Help.Title" xml:space="preserve">
+    <value>Hoe schrijf ik een patroon?</value>
+  </data>
+  <data name="Help.Html" xml:space="preserve">
+    <value>&lt;ul&gt;
+    &lt;li&gt;Eén patroon per regel. Hoofdletters maken niet uit. Regels die met &lt;code&gt;#&lt;/code&gt; beginnen zijn commentaar.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Gewone tekst&lt;/strong&gt; slaat aan als die ergens voorkomt: &lt;code&gt;/wp-&lt;/code&gt; raakt &lt;code&gt;/wp-login.php&lt;/code&gt; en &lt;code&gt;/blog/wp-admin&lt;/code&gt;.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Wildcard&lt;/strong&gt; met &lt;code&gt;*&lt;/code&gt; en &lt;code&gt;?&lt;/code&gt; moet het hele adres dekken: &lt;code&gt;*.php&lt;/code&gt;, &lt;code&gt;/wordpress/*&lt;/code&gt;.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Reguliere expressie&lt;/strong&gt; met &lt;code&gt;regex:&lt;/code&gt; ervoor: &lt;code&gt;regex:^/(wordpress|wp)(/|$)&lt;/code&gt; raakt &lt;code&gt;/wordpress&lt;/code&gt; en alles daaronder, maar niet &lt;code&gt;/wordpresstips&lt;/code&gt;.&lt;/li&gt;
+    &lt;li&gt;Bij &lt;em&gt;Adres&lt;/em&gt; wordt alleen het pad getoetst, zonder domein en querystring. Bij &lt;em&gt;User-agent&lt;/em&gt; de user-agent van de bezoeker.&lt;/li&gt;
+    &lt;li&gt;Bij &lt;em&gt;Domein&lt;/em&gt; wordt de domeinnaam getoetst. &lt;code&gt;rotaryvlaardingen.nl&lt;/code&gt; geldt ook voor &lt;code&gt;www.rotaryvlaardingen.nl&lt;/code&gt;, maar niet voor &lt;code&gt;oudrotaryvlaardingen.nl&lt;/code&gt;. Vul alleen de domeinnaam in, zonder &lt;code&gt;http://&lt;/code&gt; of pad. Het domein moet in IIS wel aan deze site gekoppeld zijn.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Doorsturen&lt;/strong&gt; (301 permanent, 302 tijdelijk) kan bij regels op &lt;em&gt;Domein&lt;/em&gt; en op &lt;em&gt;Adres&lt;/em&gt;. Bij een adresregel mag het doel ook een pagina op deze site zijn (&lt;code&gt;/nieuwe-pagina&lt;/code&gt;). Zet &lt;code&gt;{path}&lt;/code&gt; in het doeladres om het pad mee te nemen: &lt;code&gt;https://www.nieuw.nl/{path}&lt;/code&gt;. Een doel dat zelf weer onder de regel valt, wordt geweigerd (lus).&lt;/li&gt;
+    &lt;li&gt;Uitzonderingen werken op hetzelfde: matcht er één, dan slaat de regel niet aan.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Alleen voor domeinen&lt;/strong&gt; (bij regels op adres of user-agent): de regel geldt dan alleen op die sites. Zo kun je &lt;code&gt;/tttt&lt;/code&gt; op &lt;code&gt;domeina.nl&lt;/code&gt; en op &lt;code&gt;domeinb.nl&lt;/code&gt; elk naar een ander adres sturen: maak twee regels met hetzelfde patroon en een ander domein. Test met een volledig adres, zoals &lt;code&gt;https://domeina.nl/tttt&lt;/code&gt;.&lt;/li&gt;
+    &lt;li&gt;De regels worden van boven naar beneden getoetst; de eerste die aanslaat bepaalt wat er gebeurt.&lt;/li&gt;
+    &lt;li&gt;Ze gelden voor alle sites in deze DNN-installatie, direct na opslaan.&lt;/li&gt;
+    &lt;li&gt;HTTP naar HTTPS doorsturen hoort niet hier: laat dat in IIS of in de SSL-instelling van DNN.&lt;/li&gt;
+&lt;/ul&gt;</value>
+  </data>
+  <data name="Examples.Title" xml:space="preserve">
+    <value>Voorbeelden</value>
+  </data>
+  <data name="Examples.Html" xml:space="preserve">
+    <value>&lt;p class="btc-hint"&gt;Neem over wat je nodig hebt en controleer het daarna met het testvak. Velden die niet genoemd worden, laat je leeg.&lt;/p&gt;
+
+&lt;h4&gt;Tegenhouden&lt;/h4&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;WordPress-scans&lt;/h5&gt;
+    &lt;p&gt;Scanners zoeken op elke site naar WordPress. Op een DNN-site levert dat alleen 404-meldingen op.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;Adres&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;404 Niet gevonden&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patronen&lt;/th&gt;&lt;td&gt;&lt;code&gt;regex:^/(wordpress|wp|wp-admin|wp-content|wp-includes)(/|$)&lt;/code&gt;&lt;br&gt;&lt;code&gt;/wp-login.php&lt;/code&gt;&lt;br&gt;&lt;code&gt;/xmlrpc.php&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Raakt &lt;code&gt;/wordpress/wp-login.php&lt;/code&gt;, &lt;code&gt;/wp-content/x.js&lt;/code&gt; en &lt;code&gt;/blog/wp-login.php&lt;/code&gt;. Niet: &lt;code&gt;/wordpress-tips&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Gevoelige bestanden&lt;/h5&gt;
+    &lt;p&gt;Pogingen om wachtwoorden, broncode of back-ups op te halen.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;Adres&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;404 Niet gevonden&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patronen&lt;/th&gt;&lt;td&gt;&lt;code&gt;/.env&lt;/code&gt;&lt;br&gt;&lt;code&gt;/.git&lt;/code&gt;&lt;br&gt;&lt;code&gt;*.bak&lt;/code&gt;&lt;br&gt;&lt;code&gt;*.sql&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Raakt &lt;code&gt;/.env&lt;/code&gt; en &lt;code&gt;/backup/site.bak&lt;/code&gt;. Niet: &lt;code&gt;/nl/environment&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Bestandstypen die DNN niet gebruikt&lt;/h5&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;Adres&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;404 Niet gevonden&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patronen&lt;/th&gt;&lt;td&gt;&lt;code&gt;*.php&lt;/code&gt;&lt;br&gt;&lt;code&gt;*.asp&lt;/code&gt;&lt;br&gt;&lt;code&gt;*.cgi&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Raakt &lt;code&gt;/info.php&lt;/code&gt; en &lt;code&gt;/default.asp&lt;/code&gt;. Niet: &lt;code&gt;/Default.aspx&lt;/code&gt;, want een wildcard moet het hele adres dekken.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Alle XML-bestanden behalve de sitemap&lt;/h5&gt;
+    &lt;p&gt;Laat zien hoe een uitzondering werkt.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;Adres&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;404 Niet gevonden&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patronen&lt;/th&gt;&lt;td&gt;&lt;code&gt;*.xml&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Uitzonderingen&lt;/th&gt;&lt;td&gt;&lt;code&gt;/sitemap.xml&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Raakt &lt;code&gt;/feed.xml&lt;/code&gt;. Niet: &lt;code&gt;/sitemap.xml&lt;/code&gt;. Zonder de uitzondering weigert het vangnet deze regel.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;AI-bots&lt;/h5&gt;
+    &lt;p&gt;Crawlers die je teksten gebruiken voor AI-modellen. Zoekmachines laat je door.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;User-agent&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;403 Verboden&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patronen&lt;/th&gt;&lt;td&gt;&lt;code&gt;GPTBot&lt;/code&gt;&lt;br&gt;&lt;code&gt;ClaudeBot&lt;/code&gt;&lt;br&gt;&lt;code&gt;CCBot&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Uitzonderingen&lt;/th&gt;&lt;td&gt;&lt;code&gt;Googlebot&lt;/code&gt;&lt;br&gt;&lt;code&gt;bingbot&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Raakt GPTBot. Niet: Googlebot of een gewone browser.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Bekende hackersprogramma's&lt;/h5&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;User-agent&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;403 Verboden&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patronen&lt;/th&gt;&lt;td&gt;&lt;code&gt;sqlmap&lt;/code&gt;&lt;br&gt;&lt;code&gt;Nikto&lt;/code&gt;&lt;br&gt;&lt;code&gt;zgrab&lt;/code&gt;&lt;br&gt;&lt;code&gt;masscan&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Zet hier geen algemene namen zoals &lt;code&gt;python&lt;/code&gt; of &lt;code&gt;curl&lt;/code&gt; in: die worden ook door gewone koppelingen en monitoring gebruikt.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Pagina die definitief weg is&lt;/h5&gt;
+    &lt;p&gt;Met 410 weet Google dat de pagina niet terugkomt en haalt hij hem sneller uit de zoekresultaten dan bij 404.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;Adres&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;410 Verdwenen&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patronen&lt;/th&gt;&lt;td&gt;&lt;code&gt;regex:^/producten/oude-serie(/|$)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;Raakt &lt;code&gt;/producten/oude-serie&lt;/code&gt; en alles daaronder.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Vreemd domein dat naar je server wijst&lt;/h5&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;Domein&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;410 Verdwenen&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Domeinen&lt;/th&gt;&lt;td&gt;&lt;code&gt;spamdomein.example&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;h4&gt;Doorsturen&lt;/h4&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Oude bedrijfsnaam naar de nieuwe site&lt;/h5&gt;
+    &lt;p&gt;Alle pagina's van het oude domein gaan naar dezelfde pagina op het nieuwe domein.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;Domein&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;Doorsturen: 301 Permanent&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Domeinen&lt;/th&gt;&lt;td&gt;&lt;code&gt;oudebedrijfsnaam.nl&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Doorsturen naar&lt;/th&gt;&lt;td&gt;&lt;code&gt;https://www.nieuwebedrijfsnaam.nl/{path}&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;&lt;code&gt;www.oudebedrijfsnaam.nl/contact&lt;/code&gt; gaat naar &lt;code&gt;https://www.nieuwebedrijfsnaam.nl/contact&lt;/code&gt;. Zonder &lt;code&gt;{path}&lt;/code&gt; gaat alles naar de homepage.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Kort campagneadres op één site&lt;/h5&gt;
+    &lt;p&gt;Een makkelijk adres voor op een flyer, tijdelijk naar de actiepagina.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;Adres&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;Doorsturen: 302 Tijdelijk&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patronen&lt;/th&gt;&lt;td&gt;&lt;code&gt;regex:^/actie$&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Doorsturen naar&lt;/th&gt;&lt;td&gt;&lt;code&gt;/nl/acties/kerst-2026&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Alleen voor domeinen&lt;/th&gt;&lt;td&gt;&lt;code&gt;domeina.nl&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;&lt;code&gt;domeina.nl/actie&lt;/code&gt; gaat naar de actiepagina. Niet: &lt;code&gt;domeina.nl/acties&lt;/code&gt;, of &lt;code&gt;/actie&lt;/code&gt; op een andere site.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Blog verhuisd naar een eigen subdomein&lt;/h5&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;Adres&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;Doorsturen: 301 Permanent&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patronen&lt;/th&gt;&lt;td&gt;&lt;code&gt;regex:^/blog(/|$)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Doorsturen naar&lt;/th&gt;&lt;td&gt;&lt;code&gt;https://blog.domeina.nl/{path}&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Alleen voor domeinen&lt;/th&gt;&lt;td&gt;&lt;code&gt;domeina.nl&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;p class="btc-result"&gt;&lt;code&gt;domeina.nl/blog/artikel-1&lt;/code&gt; gaat naar &lt;code&gt;https://blog.domeina.nl/blog/artikel-1&lt;/code&gt;. &lt;code&gt;{path}&lt;/code&gt; neemt het hele pad mee, dus ook &lt;code&gt;blog/&lt;/code&gt;. Niet: &lt;code&gt;/blogger&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="btc-example"&gt;
+    &lt;h5&gt;Zelfde adres, per site een ander doel&lt;/h5&gt;
+    &lt;p&gt;Maak twee regels met hetzelfde patroon, elk met een eigen domein en doel.&lt;/p&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;td&gt;&lt;strong&gt;Regel 1&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Regel 2&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Toets op&lt;/th&gt;&lt;td&gt;Adres&lt;/td&gt;&lt;td&gt;Adres&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Actie&lt;/th&gt;&lt;td&gt;Doorsturen: 302&lt;/td&gt;&lt;td&gt;Doorsturen: 302&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Patronen&lt;/th&gt;&lt;td&gt;&lt;code&gt;regex:^/tttt(/|$)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;regex:^/tttt(/|$)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Doorsturen naar&lt;/th&gt;&lt;td&gt;&lt;code&gt;https://www.nu.nl&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;https://www.voorbeeld.nl&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;th&gt;Alleen voor domeinen&lt;/th&gt;&lt;td&gt;&lt;code&gt;domeina.nl&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;domeinb.nl&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</value>
+  </data>
+  <data name="List.Empty" xml:space="preserve">
+    <value>Er zijn nog geen regels. Voeg er een toe met "+ Regel toevoegen".</value>
+  </data>
+  <data name="Rule.Enabled" xml:space="preserve">
+    <value>Aan</value>
+  </data>
+  <data name="Rule.EnabledTitle" xml:space="preserve">
+    <value>Regel aan of uit</value>
+  </data>
+  <data name="Rule.NamePlaceholder" xml:space="preserve">
+    <value>Naam van de regel</value>
+  </data>
+  <data name="Rule.MoveUp" xml:space="preserve">
+    <value>Omhoog</value>
+  </data>
+  <data name="Rule.MoveDown" xml:space="preserve">
+    <value>Omlaag</value>
+  </data>
+  <data name="Rule.Delete" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="Rule.ConfirmDelete" xml:space="preserve">
+    <value>Regel "{0}" verwijderen?</value>
+  </data>
+  <data name="Rule.NoName" xml:space="preserve">
+    <value>(zonder naam)</value>
+  </data>
+  <data name="Rule.Target" xml:space="preserve">
+    <value>Toets op</value>
+  </data>
+  <data name="Rule.Action" xml:space="preserve">
+    <value>Actie</value>
+  </data>
+  <data name="Target.Url" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="Target.UserAgent" xml:space="preserve">
+    <value>User-agent</value>
+  </data>
+  <data name="Target.Host" xml:space="preserve">
+    <value>Domein</value>
+  </data>
+  <data name="Action.404" xml:space="preserve">
+    <value>404 Niet gevonden</value>
+  </data>
+  <data name="Action.403" xml:space="preserve">
+    <value>403 Verboden</value>
+  </data>
+  <data name="Action.410" xml:space="preserve">
+    <value>410 Verdwenen</value>
+  </data>
+  <data name="Action.301" xml:space="preserve">
+    <value>Doorsturen: 301 Permanent</value>
+  </data>
+  <data name="Action.302" xml:space="preserve">
+    <value>Doorsturen: 302 Tijdelijk</value>
+  </data>
+  <data name="Stat.Blocked" xml:space="preserve">
+    <value>{0}× tegengehouden, laatst {1}</value>
+  </data>
+  <data name="Stat.Redirected" xml:space="preserve">
+    <value>{0}× doorgestuurd, laatst {1}</value>
+  </data>
+  <data name="Stat.NeverBlocked" xml:space="preserve">
+    <value>Nog niets tegengehouden</value>
+  </data>
+  <data name="Stat.NeverRedirected" xml:space="preserve">
+    <value>Nog niets doorgestuurd</value>
+  </data>
+  <data name="Redirect.LabelHost" xml:space="preserve">
+    <value>Doorsturen naar (volledig adres; {path} = het opgevraagde pad)</value>
+  </data>
+  <data name="Redirect.LabelUrl" xml:space="preserve">
+    <value>Doorsturen naar (volledig adres of /pagina op deze site; {path} = het opgevraagde pad)</value>
+  </data>
+  <data name="Redirect.PlaceholderHost" xml:space="preserve">
+    <value>https://www.voorbeeld.nl/{path}</value>
+  </data>
+  <data name="Redirect.PlaceholderUrl" xml:space="preserve">
+    <value>/nieuwe-pagina  of  https://www.voorbeeld.nl/{path}</value>
+  </data>
+  <data name="Field.Patterns" xml:space="preserve">
+    <value>Patronen (één per regel)</value>
+  </data>
+  <data name="Field.Domains" xml:space="preserve">
+    <value>Domeinen (één per regel)</value>
+  </data>
+  <data name="Field.Exceptions" xml:space="preserve">
+    <value>Uitzonderingen (één per regel)</value>
+  </data>
+  <data name="Field.Hosts" xml:space="preserve">
+    <value>Alleen voor domeinen (één per regel; leeg = alle sites)</value>
+  </data>
+  <data name="Msg.Saved" xml:space="preserve">
+    <value>De regels zijn opgeslagen en gelden direct.</value>
+  </data>
+  <data name="Msg.ConfirmReset" xml:space="preserve">
+    <value>Alle tellers op nul zetten?</value>
+  </data>
+  <data name="Msg.HostOnly" xml:space="preserve">
+    <value>Alleen superusers kunnen de regels beheren.</value>
+  </data>
+  <data name="Msg.LoadFailed" xml:space="preserve">
+    <value>De regels konden niet worden geladen: {0}</value>
+  </data>
+  <data name="Test.Tested" xml:space="preserve">
+    <value>(getoetst: domein {0}, pad {1})</value>
+  </data>
+  <data name="Test.Allowed" xml:space="preserve">
+    <value>Doorgelaten: geen regel slaat aan.</value>
+  </data>
+  <data name="Test.Blocked" xml:space="preserve">
+    <value>Tegengehouden door "{0}" ({1}).</value>
+  </data>
+  <data name="Test.Redirected" xml:space="preserve">
+    <value>Doorgestuurd door "{0}" ({1}) naar {2}.</value>
+  </data>
+  <data name="Kind.Pattern" xml:space="preserve">
+    <value>patroon</value>
+  </data>
+  <data name="Kind.Exception" xml:space="preserve">
+    <value>uitzondering</value>
+  </data>
+  <data name="Err.EmptyRegex" xml:space="preserve">
+    <value>Na "regex:" staat geen expressie.</value>
+  </data>
+  <data name="Err.UnknownAction" xml:space="preserve">
+    <value>Regel "{0}": onbekende actie "{1}".</value>
+  </data>
+  <data name="Err.RedirectNotForUserAgent" xml:space="preserve">
+    <value>Regel "{0}": doorsturen kan alleen bij regels op domein of adres.</value>
+  </data>
+  <data name="Err.RedirectTargetHost" xml:space="preserve">
+    <value>Regel "{0}": vul een volledig adres in om naar door te sturen, beginnend met http:// of https://.</value>
+  </data>
+  <data name="Err.RedirectTargetUrl" xml:space="preserve">
+    <value>Regel "{0}": vul een adres in om naar door te sturen: een volledig adres (https://...) of een pagina op deze site (/pagina).</value>
+  </data>
+  <data name="Err.NoPatterns" xml:space="preserve">
+    <value>Regel "{0}" heeft geen patronen. Voeg er minstens één toe of zet de regel uit.</value>
+  </data>
+  <data name="Err.Loop" xml:space="preserve">
+    <value>Regel "{0}": het doel {1} valt zelf onder de regel; dat geeft een oneindige lus.</value>
+  </data>
+  <data name="Err.NotADomain" xml:space="preserve">
+    <value>Regel "{0}": "{1}" is geen domeinnaam. Vul alleen het domein in (bv. www.voorbeeld.nl), zonder http:// of pad. Voor een pad op één domein gebruik je een regel op Adres met "Alleen voor domeinen".</value>
+  </data>
+  <data name="Err.NotADomainHosts" xml:space="preserve">
+    <value>Regel "{0}": "{1}" bij "Alleen voor domeinen" is geen domeinnaam. Vul één domein per regel in, bv. www.voorbeeld.nl.</value>
+  </data>
+  <data name="Err.InvalidPattern" xml:space="preserve">
+    <value>Regel "{0}": ongeldig {1} "{2}": {3}</value>
+  </data>
+  <data name="Safety.OnHost" xml:space="preserve">
+    <value> op {0}</value>
+  </data>
+  <data name="Safety.LoopOwnSite" xml:space="preserve">
+    <value>Regel "{0}" stuurt door naar {1} op deze site, dat zelf weer onder de regel valt; dat geeft een oneindige lus.</value>
+  </data>
+  <data name="Safety.PathBlock" xml:space="preserve">
+    <value>Regel "{0}" zou {1}{2} tegenhouden. Dat adres moet bereikbaar blijven; voeg een uitzondering toe of maak het patroon specifieker.</value>
+  </data>
+  <data name="Safety.PathRedirect" xml:space="preserve">
+    <value>Regel "{0}" zou {1}{2} doorsturen. Dat adres moet bereikbaar blijven; voeg een uitzondering toe of maak het patroon specifieker.</value>
+  </data>
+  <data name="Safety.AgentBlock" xml:space="preserve">
+    <value>Regel "{0}" zou gewone bezoekers of zoekmachines tegenhouden ({1}){2}. Maak het patroon specifieker of voeg een uitzondering toe.</value>
+  </data>
+  <data name="Safety.AgentRedirect" xml:space="preserve">
+    <value>Regel "{0}" zou gewone bezoekers of zoekmachines doorsturen ({1}){2}. Maak het patroon specifieker of voeg een uitzondering toe.</value>
+  </data>
+  <data name="Safety.HostTooBroadBlock" xml:space="preserve">
+    <value>Regel "{0}" zou elk domein tegenhouden (bv. {1}). Vul specifieke domeinnamen in.</value>
+  </data>
+  <data name="Safety.HostTooBroadRedirect" xml:space="preserve">
+    <value>Regel "{0}" zou elk domein doorsturen (bv. {1}). Vul specifieke domeinnamen in.</value>
+  </data>
+  <data name="Safety.OwnHostBlock" xml:space="preserve">
+    <value>Regel "{0}" zou het domein tegenhouden waarop je nu werkt ({1}). Dan kun je dit scherm niet meer bereiken.</value>
+  </data>
+  <data name="Safety.OwnHostRedirect" xml:space="preserve">
+    <value>Regel "{0}" zou het domein doorsturen waarop je nu werkt ({1}). Dan kun je dit scherm niet meer bereiken.</value>
+  </data>
+  <data name="Api.LoadFailed" xml:space="preserve">
+    <value>De regels konden niet worden geladen. Zie het DNN-log voor details.</value>
+  </data>
+  <data name="Api.NotSaved" xml:space="preserve">
+    <value>Niet opgeslagen:</value>
+  </data>
+  <data name="Api.SaveFailed" xml:space="preserve">
+    <value>Opslaan is mislukt. Zie het DNN-log voor details.</value>
+  </data>
+  <data name="Api.NoTestData" xml:space="preserve">
+    <value>Niets om te testen.</value>
+  </data>
+  <data name="Default.CmsName" xml:space="preserve">
+    <value>Andere CMS'en, tools en gevoelige bestanden</value>
+  </data>
+  <data name="Default.CmsComment1" xml:space="preserve">
+    <value># CMS'en &amp; tools</value>
+  </data>
+  <data name="Default.CmsComment2" xml:space="preserve">
+    <value># Versiebeheer &amp; pakketten</value>
+  </data>
+  <data name="Default.CmsComment3" xml:space="preserve">
+    <value># Cloud- en deploymentconfiguratie</value>
+  </data>
+  <data name="Default.CmsComment4" xml:space="preserve">
+    <value># Wachtwoorden &amp; systeembestanden</value>
+  </data>
+  <data name="Default.ExtName" xml:space="preserve">
+    <value>Niet-ondersteunde extensies</value>
+  </data>
+  <data name="Default.AiName" xml:space="preserve">
+    <value>AI-bots en scrapers</value>
+  </data>
+  <data name="Default.AiComment" xml:space="preserve">
+    <value># Gewone zoekmachines nooit tegenhouden</value>
+  </data>
+  <data name="ModuleHelp.Text" xml:space="preserve">
+    <value>&lt;h3&gt;BondTrafficControl&lt;/h3&gt;&lt;p&gt;Houdt ongewenste verzoeken tegen of stuurt ze door, nog voordat DNN ze afhandelt.&lt;/p&gt;</value>
+  </data>
+</root>

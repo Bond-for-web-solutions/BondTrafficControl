@@ -1,0 +1,42 @@
+﻿<h2>BondTrafficControl - Version 01.07.00</h2>
+<ul>
+	<li>Alle teksten staan nu in resourcebestanden (App_LocalResources/View.resx voor Engels, View.nl-NL.resx voor Nederlands) en zijn met DNN's taaleditor aan te passen. Het beheerscherm gebruikt de [Resx]-tokens van DNN en volgt de taal van de pagina.</li>
+	<li>Foutmeldingen, vangnetmeldingen en de namen van de standaardregels zijn ook vertaald. Meldingen in het DNN-log zijn in het Engels.</li>
+	<li>Geschikt voor DNN 9.2.0 en hoger (.NET Framework 4.7.2).</li>
+</ul>
+<h2>Version 01.06.00</h2>
+<ul>
+	<li>Voorbeelden in het beheerscherm: WordPress-scans, gevoelige bestanden, extensies, uitzonderingen, AI-bots, hackersprogramma's, 410, vreemde domeinen en doorsturen (oud domein, campagneadres, verhuisde blog, per site een ander doel).</li>
+</ul>
+<h2>Version 01.05.00</h2>
+<ul>
+	<li>Nieuw: "Alleen voor domeinen" bij regels op adres of user-agent, zodat bv. /tttt per site naar een ander adres kan. Vangnet en luscontrole houden rekening met die domeinen.</li>
+</ul>
+<h2>Version 01.04.00</h2>
+<ul>
+	<li>Doorsturen (301/302) kan nu ook bij regels op adres, naar een volledig adres of een pagina op deze site (/pagina), met controle op lussen.</li>
+	<li>Een domeinpatroon met http:// of een pad (zoals site.nl/pagina) wordt geweigerd met een duidelijke melding.</li>
+</ul>
+<h2>Version 01.03.00</h2>
+<ul>
+	<li>Elk tegengehouden of doorgestuurd verzoek wordt gelogd in Portals/_default/Logs/BondTrafficControl (één bestand per dag in de opmaak van DNN's log, 30 dagen bewaard, maximaal 50 MB per dag), met actie, regel, IP-adres, domein, adres, user-agent en doeladres.</li>
+	<li>Eerst tegenhouden of doorsturen, daarna pas tellen en loggen: een fout bij het loggen kan het tegenhouden nooit verhinderen.</li>
+	<li>IP-adressen standaard ingekort (AVG); volledig opslaan is instelbaar. Logboek aan/uit in het beheerscherm.</li>
+</ul>
+<h2>Version 01.02.00</h2>
+<ul>
+	<li>Nieuw: regels op domein, met doorsturen (301/302) naar een vast adres, eventueel met {path}. Met controle op lussen en op het eigen beheerdomein.</li>
+	<li>Verbinding verbreken is vervallen (browsers probeerden het steeds opnieuw); bestaande regels worden automatisch 404. Standaard is nu 404.</li>
+	<li>Bestanden staan nu in Portals/_default/BondTrafficControl als .resources (niet te downloaden); bestanden uit App_Data worden automatisch verplaatst.</li>
+</ul>
+<h2>Version 01.01.01</h2>
+<ul>
+	<li>Ruimer vangnet: regels die pagina's (ook met taal ervoor), skin- en portalbestanden, DNN-scripts, API's of gangbare browsers zouden blokkeren, worden geweigerd.</li>
+	<li>Het vangnet geldt ook voor een met de hand aangepast rules.json: een onveilige regel wordt dan overgeslagen en gelogd.</li>
+</ul>
+<h2>Version 01.01.00</h2>
+<ul>
+	<li>HttpModule die verzoeken tegenhoudt op basis van adres of user-agent, met als actie verbinding verbreken, 403, 404 of 410.</li>
+	<li>Beheerscherm (alleen superusers) met testfunctie en tellers per regel; wijzigingen gelden direct, zonder web.config aan te passen.</li>
+	<li>Regels staan in een JSON-bestand; de startregels (uitgeschakeld) komen uit de oude web.config-rewriteregels.</li>
+</ul>

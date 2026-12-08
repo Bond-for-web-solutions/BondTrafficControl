@@ -1,0 +1,92 @@
+<dotnetnuke type="Package" version="5.0">
+  <packages>
+    <package name="BondTrafficControl" type="Module" version="01.07.00">
+      <friendlyName>BondTrafficControl</friendlyName>
+      <description>Blocks unwanted incoming traffic (other CMS URLs, file extensions, AI bots) with rules managed in the module instead of web.config.</description>
+      <owner>
+        <name>Bond</name>
+        <organization>Bond</organization>
+        <url></url>
+        <email></email>
+      </owner>
+		<iconFile>DesktopModules\BondTrafficControl\Images\b32.png</iconFile>
+		<license src="License.txt" />
+      <releaseNotes src="ReleaseNotes.txt" />
+      <dependencies>
+        <dependency type="CoreVersion">09.02.00</dependency>
+      </dependencies>
+      <components>
+
+        <component type="ResourceFile">
+          <resourceFiles>
+            <basePath>DesktopModules/BondTrafficControl</basePath>
+            <resourceFile>
+              <name>Resources.zip</name>
+            </resourceFile>
+          </resourceFiles>
+        </component>
+
+        <component type="Module">
+          <desktopModule>
+            <moduleName>BondTrafficControl</moduleName>
+            <foldername>BondTrafficControl</foldername>
+            <businessControllerClass></businessControllerClass>
+            <moduleDefinitions>
+              <moduleDefinition>
+                <friendlyName>BondTrafficControl</friendlyName>
+                <defaultCacheTime>0</defaultCacheTime>
+                <moduleControls>
+                  <moduleControl>
+                    <controlKey />
+                    <controlSrc>DesktopModules/BondTrafficControl/View.html</controlSrc>
+                    <supportsPartialRendering>False</supportsPartialRendering>
+                    <controlTitle />
+                    <controlType>View</controlType>
+                    <iconFile />
+                    <helpUrl />
+                    <supportsPopUps>False</supportsPopUps>
+                    <viewOrder>0</viewOrder>
+                  </moduleControl>
+                 
+                </moduleControls>
+              </moduleDefinition>
+            </moduleDefinitions>
+          </desktopModule>
+        </component>
+        <component type="Assembly">
+          <assemblies>
+            <basePath>bin</basePath>
+            <assembly>
+              <path>bin</path>
+              <name>BondTrafficControl.dll</name>
+            </assembly>
+          </assemblies>
+        </component>
+        <!-- Na de assembly: registreert de HttpModule als eerste module, zodat hij vóór DNN's eigen URL-afhandeling draait.
+             Eerst verwijderen, zodat herinstalleren of upgraden geen dubbele entry oplevert. -->
+        <component type="Config">
+          <config>
+            <configFile>web.config</configFile>
+            <install>
+              <configuration>
+                <nodes>
+                  <node path="/configuration/system.webServer/modules/add[@name='BondTrafficControl']" action="remove" />
+                  <node path="/configuration/system.webServer/modules/add[1]" action="insertbefore">
+                    <add name="BondTrafficControl" type="Bond.BondTrafficControl.Components.TrafficControlModule, BondTrafficControl" />
+                  </node>
+                </nodes>
+              </configuration>
+            </install>
+            <uninstall>
+              <configuration>
+                <nodes>
+                  <node path="/configuration/system.webServer/modules/add[@name='BondTrafficControl']" action="remove" />
+                </nodes>
+              </configuration>
+            </uninstall>
+          </config>
+        </component>
+      </components>
+    </package>
+  </packages>
+</dotnetnuke>
