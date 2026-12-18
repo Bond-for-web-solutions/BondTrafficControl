@@ -1,233 +1,234 @@
 # BondTrafficControl
 
-DNN-module die ongewenst verkeer tegenhoudt of doorstuurt **voordat DNN het verzoek afhandelt**. Denk aan scans naar WordPress, `.php`-bestanden, AI-bots en oude domeinen.
+A DNN module that blocks or redirects unwanted traffic before DNN handles the request. Think of scans for WordPress, `.php` files, AI bots and old domains.
 
-De module vervangt de IIS URL Rewrite-regels die je anders in `web.config` zet. Je beheert de regels in een scherm voor superusers en hoeft na de installatie niets meer aan `web.config` te veranderen.
+The module replaces the IIS URL Rewrite rules you would otherwise put in `web.config`. You manage the rules in a screen for superusers, and after installation you no longer need to change `web.config`.
 
-Het belangrijkste doel is minder 404-meldingen in het DNN-log. Een verzoek dat de module tegenhoudt, komt nooit bij DNN aan en belandt dus ook niet in het log.
+The main goal is fewer 404 messages in the DNN log. A request the module blocks never reaches DNN, so it never ends up in the log.
 
-## Inhoud
+## Contents
 
-- [Functies](#functies)
-- [Vereisten](#vereisten)
-- [Installatie](#installatie)
-- [Regels maken](#regels-maken)
-- [Vangnet](#vangnet)
-- [Logboek en statistieken](#logboek-en-statistieken)
-- [Bestanden op de server](#bestanden-op-de-server)
-- [Vertalingen](#vertalingen)
-- [Snelheid](#snelheid)
-- [Samen met andere regels en modules](#samen-met-andere-regels-en-modules)
-- [Verwijderen](#verwijderen)
-- [Ontwikkelen](#ontwikkelen)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Creating rules](#creating-rules)
+- [Safety net](#safety-net)
+- [Log and statistics](#log-and-statistics)
+- [Files on the server](#files-on-the-server)
+- [Translations](#translations)
+- [Performance](#performance)
+- [Together with other rules and modules](#together-with-other-rules-and-modules)
+- [Removal](#removal)
+- [Development](#development)
 
-## Functies
+## Features
 
-- Je toetst op **adres** (pad), **user-agent** of **domein**.
-- Een verzoek tegenhouden doe je met **404**, **403** of **410**.
-- Doorsturen doe je met **301** of **302**. Bij een regel op domein ga je naar een volledig adres. Bij een regel op adres mag het doel ook een pagina op de site zijn (`/pagina`). Met `{path}` neem je het opgevraagde pad mee.
-- Met **Alleen voor domeinen** geldt een regel op adres of user-agent alleen op bepaalde sites. Zo kan `/actie` op elke site naar een ander adres gaan.
-- **Uitzonderingen** per regel: matcht een uitzondering, dan slaat de regel niet aan.
-- In het **testvak** probeer je een adres en user-agent uit tegen de regels die op het scherm staan, ook als ze nog niet zijn opgeslagen.
-- Een **vangnet** weigert regels die de site of het beheer onbereikbaar zouden maken, en ook lussen bij doorsturen.
-- Je krijgt **tellers** per regel en een **logboek** per dag.
-- Er staan **voorbeelden** en uitleg in het scherm.
-- De teksten zijn **meertalig**: Engels en Nederlands zitten erin.
+- You match on **address** (path), **user-agent** or **domain**.
+- You block a request with **404**, **403** or **410**.
+- You redirect with **301** or **302**. With a domain rule, you redirect to a full address. With a path rule, the target may also be a page on the site (`/page`). Use `{path}` to carry over the requested path.
+- With **Only for domains**, a path or user-agent rule applies only to certain sites. This way `/campaign` can go to a different address on each site.
+- Exceptions per rule: if an exception matches, the rule does not fire.
+- In the test box you try an address and user-agent against the rules on screen, even if they have not been saved yet.
+- A safety net rejects rules that would make the site or the admin unreachable, and also redirect loops.
+- You get counters per rule and a log per day.
+- The screen contains examples and explanations.
+- The texts are multilingual: English and Dutch are included.
 
-## Vereisten
+## Requirements
 
-- DNN 9.2.0 of hoger. Ontwikkeld en getest op DNN 10.4.
-- .NET Framework 4.7.2 of hoger.
-- IIS in de geïntegreerde pipeline-modus, de standaard voor DNN.
+- DNN 9.2.0 or higher. Developed and tested on DNN 10.4.
+- .NET Framework 4.7.2 or higher.
+- IIS in integrated pipeline mode, the default for DNN.
 
-## Installatie
+## Installation
 
-1. Installeer `BondTrafficControl_<versie>_Install.zip` via **Extensies** in DNN, als superuser.
-2. De installatie voegt de HttpModule als **eerste** toe aan `system.webServer/modules` in `web.config`:
+Install `BondTrafficControl_<version>_Install.zip` via **Extensions** in DNN, as a superuser.
 
-   ```xml
-   <add name="BondTrafficControl" type="Bond.BondTrafficControl.Components.TrafficControlModule, BondTrafficControl" />
-   ```
+The installation adds the HttpModule as the first entry in `system.webServer/modules` in `web.config`:
 
-   Doordat de module zonder `preCondition` is geregistreerd, ziet hij ook verzoeken naar bestanden die niet door ASP.NET gaan, zoals `.php`.
-3. Zet de module op een pagina die alleen superusers kunnen zien. Het beheer werkt alleen voor superusers, want de regels gelden voor de hele installatie.
-4. Zet de standaardregels aan die je wilt gebruiken, of maak eigen regels. Klik daarna op **Opslaan**.
+```xml
+<add name="BondTrafficControl" type="Bond.BondTrafficControl.Components.TrafficControlModule, BondTrafficControl" />
+```
 
-> **Let op:** de module komt in `web.config` te staan. Kan de dll niet laden, bijvoorbeeld door een te oude .NET-versie, dan start de hele site niet. Installeer een nieuwe versie daarom eerst op een testsite.
+Because the module is registered without a `preCondition`, it also sees requests for files that do not go through ASP.NET, such as `.php`.
 
-### Standaardregels
+Place the module on a page that only superusers can see. The admin screen works only for superusers, because the rules apply to the entire installation.
 
-Bij een nieuwe installatie staan er drie regels klaar. Ze staan **uit**.
+Enable the default rules you want to use, or create your own rules. Then click **Save**.
 
-| Regel | Toetst op | Actie |
+> **Note:** the module is added to `web.config`. If the DLL cannot be loaded, for example because of a too-old .NET version, the entire site will not start. Therefore, install a new version on a test site first.
+
+### Default rules
+
+A new installation comes with three rules. They are switched off.
+
+| Rule | Matches on | Action |
 |---|---|---|
-| Andere CMS'en, tools en gevoelige bestanden | Adres | 404 |
-| Niet-ondersteunde extensies | Adres | 404 |
-| AI-bots en scrapers (met uitzondering voor Googlebot en bingbot) | User-agent | 403 |
+| Other CMSs, tools and sensitive files | Path | 404 |
+| Unsupported extensions | Path | 404 |
+| AI bots and scrapers (with an exception for Googlebot and bingbot) | User-agent | 403 |
 
-## Regels maken
+## Creating rules
 
-Elke regel heeft een naam, een aan/uit-schakelaar en een keuze waarop hij toetst. Daarnaast heeft hij een actie, patronen en uitzonderingen, en optioneel een doeladres en "Alleen voor domeinen".
+Every rule has a name, an on/off switch and a choice of what it matches on. It also has an action, patterns and exceptions, and optionally a target address and "Only for domains".
 
-De regels worden **van boven naar beneden** getoetst. De eerste regel die aanslaat, bepaalt wat er gebeurt. Met de pijltjes verander je de volgorde.
+Rules are evaluated from top to bottom. The first rule that matches determines what happens. Use the arrows to change the order.
 
-### Patronen
+### Patterns
 
-Je zet één patroon per regel, en hoofdletters maken niet uit.
+You enter one pattern per line, and case does not matter.
 
-| Soort | Voorbeeld | Betekenis |
+| Type | Example | Meaning |
 |---|---|---|
-| Gewone tekst | `/wp-` | Slaat aan als de tekst ergens in het pad voorkomt |
-| Wildcard | `*.php`, `/wordpress/*` | `*` en `?` moeten het **hele** pad dekken |
-| Reguliere expressie | `regex:^/(wordpress\|wp)(/\|$)` | .NET-regex, hoofdletterongevoelig, met een tijdslimiet van 50 ms |
-| Commentaar | `# CMS'en` | Wordt overgeslagen |
+| Plain text | `/wp-` | Matches if the text appears anywhere in the path |
+| Wildcard | `*.php`, `/wordpress/*` | `*` and `?` must cover the entire path |
+| Regular expression | `regex:^/(wordpress\|wp)(/\|$)` | .NET regex, case-insensitive, with a time limit of 50 ms |
+| Comment | `# CMSs` | Skipped |
 
-- Bij **Adres** wordt alleen het pad getoetst, zonder domein en zonder querystring.
-- Bij **Domein** is gewone tekst een exacte domeinnaam of een subdomein daarvan. `voorbeeld.nl` geldt ook voor `www.voorbeeld.nl`, maar niet voor `oudvoorbeeld.nl`. Vul geen `http://` of pad in: zo'n regel wordt geweigerd.
+- For **Path**, only the path is matched, without the domain and without the query string.
+- For **Domain**, plain text is an exact domain name or a subdomain of it. `example.com` also applies to `www.example.com`, but not to `oldexample.com`. Do not enter `http://` or a path: such a rule is rejected.
 
-### Voorbeelden
+### Examples
 
-| Doel | Toetst op | Actie | Patronen | Overig |
+| Goal | Matches on | Action | Patterns | Other |
 |---|---|---|---|---|
-| WordPress-scans | Adres | 404 | `regex:^/(wordpress\|wp\|wp-admin\|wp-content\|wp-includes)(/\|$)` | |
-| PHP en ASP | Adres | 404 | `*.php`, `*.asp` | |
-| XML behalve de sitemap | Adres | 404 | `*.xml` | Uitzondering: `/sitemap.xml` |
-| AI-bots | User-agent | 403 | `GPTBot`, `ClaudeBot`, `CCBot` | Uitzonderingen: `Googlebot`, `bingbot` |
-| Pagina definitief weg | Adres | 410 | `regex:^/producten/oude-serie(/\|$)` | |
-| Oud domein | Domein | 301 | `oudebedrijfsnaam.nl` | Doel: `https://www.nieuwebedrijfsnaam.nl/{path}` |
-| Campagneadres op één site | Adres | 302 | `regex:^/actie$` | Doel: `/nl/acties/kerst-2026`, alleen voor `domeina.nl` |
+| WordPress scans | Path | 404 | `regex:^/(wordpress\|wp\|wp-admin\|wp-content\|wp-includes)(/\|$)` | |
+| PHP and ASP | Path | 404 | `*.php`, `*.asp` | |
+| XML except the sitemap | Path | 404 | `*.xml` | Exception: `/sitemap.xml` |
+| AI bots | User-agent | 403 | `GPTBot`, `ClaudeBot`, `CCBot` | Exceptions: `Googlebot`, `bingbot` |
+| Page permanently gone | Path | 410 | `regex:^/products/old-series(/\|$)` | |
+| Old domain | Domain | 301 | `oldcompanyname.com` | Target: `https://www.newcompanyname.com/{path}` |
+| Campaign address on one site | Path | 302 | `regex:^/campaign$` | Target: `/en/campaigns/christmas-2026`, only for `domaina.com` |
 
-Meer voorbeelden staan in het beheerscherm onder **Voorbeelden**.
+More examples are in the admin screen under **Examples**.
 
-### Wat hoort hier niet
+### What does not belong here
 
-- **HTTP naar HTTPS** doorsturen: laat dat in IIS of in de SSL-instelling van DNN.
-- Uitgebreid SEO-redirectbeheer met honderden oude pagina's: daarvoor zijn modules zoals 40Fingers SEO Redirect geschikter. Zie [Samen met andere regels en modules](#samen-met-andere-regels-en-modules).
+- Redirecting HTTP to HTTPS: leave that to IIS or the SSL setting in DNN.
+- Extensive SEO redirect management with hundreds of old pages: modules such as 40Fingers SEO Redirect are better suited for that. See [Together with other rules and modules](#together-with-other-rules-and-modules).
 
-## Vangnet
+## Safety net
 
-Bij **Opslaan** controleert de module of een regel iets raakt wat bereikbaar moet blijven. Is dat zo, dan wordt er niets opgeslagen. Boven de knoppen verschijnt een rode melding die per regel zegt wat er mis is.
+On **Save**, the module checks whether a rule affects something that must remain reachable. If so, nothing is saved. A red message appears above the buttons saying, per rule, what is wrong.
 
-Het vangnet weigert onder meer:
+The safety net rejects, among other things:
 
-- Adressen zoals de homepage, `Default.aspx`, het inlogscherm, `/Admin`, `robots.txt`, `sitemap.xml`, skins, afbeeldingen in `Portals`, `DependencyHandler.axd` en de API van DNN. Het pad waarop je zelf werkt, valt hier ook onder.
-- Gewone browsers en zoekmachines: Chrome, Edge, Firefox, Safari, mobiel, Googlebot en bingbot.
-- Domeinregels die (vrijwel) elk domein raken, of het domein waarop je nu werkt.
-- Een doorstuurdoel dat zelf weer onder de regel valt, omdat dat een oneindige lus geeft.
-- Een ongeldig patroon, domein of doeladres, of een ingeschakelde regel zonder patronen.
+- Addresses such as the homepage, `Default.aspx`, the login screen, `/Admin`, `robots.txt`, `sitemap.xml`, skins, images in Portals, `DependencyHandler.axd` and the DNN API. The path you are currently working on also falls under this.
+- Regular browsers and search engines: Chrome, Edge, Firefox, Safari, mobile, Googlebot and bingbot.
+- Domain rules that affect (almost) every domain, or the domain you are currently working on.
+- A redirect target that itself falls under the rule, because that creates an infinite loop.
+- An invalid pattern, domain or target address, or an enabled rule without patterns.
 
-Bij het laden van het regelbestand wordt hetzelfde gecontroleerd. Een onveilige regel die toch in het bestand staat, bijvoorbeeld na handmatig aanpassen, wordt overgeslagen en in het DNN-log gemeld. De andere regels blijven gewoon werken.
+When the rules file is loaded, the same checks are applied. An unsafe rule that is in the file anyway, for example after a manual edit, is skipped and reported in the DNN log. The other rules keep working.
 
-Het beheerscherm (`/API/BondTrafficControl/`) is altijd bereikbaar, wat de regels ook zeggen. Gaat er bij het toetsen iets mis, dan wordt het verzoek doorgelaten: de module mag de site nooit platleggen.
+The admin screen (`/API/BondTrafficControl/`) is always reachable, whatever the rules say. If something goes wrong during matching, the request is let through: the module must never take the site down.
 
-## Logboek en statistieken
+## Log and statistics
 
-### Tellers
+### Counters
 
-- Per regel zie je hoe vaak hij is aangeslagen en wanneer voor het laatst.
-- De tellers worden elke minuut weggeschreven.
-- Met **Tellers op nul** begin je opnieuw.
+- For each rule you see how often it has fired and when it last did.
+- The counters are written out every minute.
+- With **Reset counters** you start over.
 
-### Logboek
+### Log
 
-Onder **Logboek** in het beheerscherm zet je het logboek aan of uit. Elk tegengehouden of doorgestuurd verzoek komt dan in een eigen bestand per dag:
+Under **Log** in the admin screen you switch the log on or off. Every blocked or redirected request is then written to its own file per day:
 
-```
-Portals/_default/Logs/BondTrafficControl/traffic20261208.resources
-```
+`Portals/_default/Logs/BondTrafficControl/traffic20261208.resources`
 
 ```
-2026-12-08 13:20:01.123 +01:00 [INF] 404 | Niet-ondersteunde extensies | 85.144.12.0 | www.site.nl | GET /test.php | Mozilla/5.0 ...
-2026-12-08 13:20:05.456 +01:00 [INF] 301 | Oud domein | 85.144.12.0 | oudebedrijfsnaam.nl | GET /contact | Mozilla/5.0 ... | -> https://www.nieuwebedrijfsnaam.nl/contact
+2026-12-08 13:20:01.123 +01:00 [INF] 404 | Unsupported extensions | 85.144.12.0 | www.site.com | GET /test.php | Mozilla/5.0 ...
+2026-12-08 13:20:05.456 +01:00 [INF] 301 | Old domain | 85.144.12.0 | oldcompanyname.com | GET /contact | Mozilla/5.0 ... | -> https://www.newcompanyname.com/contact
 ```
 
-- Elke regel bevat de tijd, de statuscode, de regel, het IP-adres, het domein, de methode en het adres, de user-agent en eventueel het doel.
-- IP-adressen worden standaard ingekort: IPv4 tot `/24` (`85.144.12.0`), IPv6 tot `/48`. Een volledig IP-adres is een persoonsgegeven onder de AVG. Je kunt volledige adressen aanzetten met **Volledige IP-adressen opslaan**.
-- De laatste **30 dagen** worden bewaard, maximaal **50 MB** per dag.
-- Regels worden elke 5 seconden in één keer weggeschreven, zodat een verzoek nooit op de schijf wacht.
-- Openen kan met elke teksteditor. Het bestand blijft leesbaar terwijl er naar wordt geschreven.
+- Each line contains the time, status code, rule, IP address, domain, method and address, user-agent and, where applicable, the target.
+- IP addresses are shortened by default: IPv4 to /24 (`85.144.12.0`), IPv6 to /48. A full IP address is personal data under the GDPR. You can enable full addresses with **Store full IP addresses**.
+- The last 30 days are kept, with a maximum of 50 MB per day.
+- Lines are written out in one batch every 5 seconds, so a request never waits for the disk.
+- You can open the file with any text editor. The file stays readable while it is being written to.
 
-Fouten van de module zelf gaan naar het gewone DNN-log, in het Engels.
+Errors from the module itself go to the regular DNN log, in English.
 
-## Bestanden op de server
+## Files on the server
 
-| Bestand | Inhoud |
+| File | Contents |
 |---|---|
-| `Portals/_default/BondTrafficControl/rules.json.resources` | Regels en instellingen |
-| `Portals/_default/BondTrafficControl/stats.json.resources` | Tellers |
-| `Portals/_default/Logs/BondTrafficControl/traffic<datum>.resources` | Logboek |
+| `Portals/_default/BondTrafficControl/rules.json.resources` | Rules and settings |
+| `Portals/_default/BondTrafficControl/stats.json.resources` | Counters |
+| `Portals/_default/Logs/BondTrafficControl/traffic<date>.resources` | Log |
 
-- De extensie `.resources` wordt door de request filtering van IIS geblokkeerd. Deze bestanden zijn dus nooit via de browser op te vragen.
-- Wegschrijven gebeurt atomair: eerst naar een tijdelijk bestand en dan vervangen. Een half geschreven bestand kan dus niet voorkomen.
-- De module controleert elke 30 seconden of `rules.json.resources` is gewijzigd. Bij een webfarm of handmatige wijziging zijn nieuwe regels zo binnen een halve minuut actief.
-- Een oud bestand in `App_Data` (van versies vóór 01.02.00) wordt bij de eerste start automatisch overgezet.
-- Regels met de oude actie "Abort" worden automatisch 404. Abort is vervallen omdat browsers een afgebroken verbinding opnieuw proberen, waardoor één bezoek meerdere keren werd geteld.
+- The `.resources` extension is blocked by IIS request filtering. These files can therefore never be requested via the browser.
+- Writing is atomic: first to a temporary file, then replacing. A half-written file therefore cannot occur.
+- The module checks every 30 seconds whether `rules.json.resources` has changed. On a web farm or after a manual change, new rules are active within half a minute.
+- An old file in `App_Data` (from versions before 01.02.00) is migrated automatically on first start.
+- Rules with the old action "Abort" automatically become 404. Abort was dropped because browsers retry an aborted connection, which caused a single visit to be counted multiple times.
 
-## Vertalingen
+## Translations
 
-Alle teksten staan in `DesktopModules/BondTrafficControl/App_LocalResources/`:
+All texts are in `DesktopModules/BondTrafficControl/App_LocalResources/`:
 
-| Bestand | Taal |
+| File | Language |
 |---|---|
-| `View.resx` | Engels (standaard) |
-| `View.nl-NL.resx` | Nederlands |
+| `View.resx` | English (default) |
+| `View.nl-NL.resx` | Dutch |
 
-- **Taal toevoegen:** zet er een bestand naast, bijvoorbeeld `View.de-DE.resx`, of gebruik de taaleditor van DNN.
-- **Taal kiezen:** het beheerscherm volgt de taal van de pagina.
-- **Teksten in de pagina:** `view.html` gebruikt de `[Resx:{key:"..."}]`-tokens van DNN. De teksten die het script nodig heeft, staan als verborgen spans met een `data-key` in de pagina. De help en de voorbeelden staan als HTML in de sleutels `Help.Html` en `Examples.Html`.
-- **Teksten van de server:** foutmeldingen van de API en het vangnet komen uit hetzelfde resx-bestand. Het script stuurt de paginataal mee in de header `X-BTC-Culture`.
-- **Aanhalingstekens:** teksten die in een HTML-attribuut komen, zoals placeholders, mogen geen `"` bevatten.
+- **Adding a language:** put a file next to them, for example `View.de-DE.resx`, or use the DNN language editor.
+- **Choosing a language:** the admin screen follows the language of the page.
+- **Texts in the page:** `view.html` uses DNN's `[Resx:{key:"..."}]` tokens. The texts the script needs are in the page as hidden spans with a `data-key`. The help and the examples are HTML in the keys `Help.Html` and `Examples.Html`.
+- **Texts from the server:** error messages from the API and the safety net come from the same resx file. The script sends the page language in the `X-BTC-Culture` header.
+- **Quotation marks:** texts that end up in an HTML attribute, such as placeholders, must not contain `"`.
 
-## Snelheid
+## Performance
 
-- De regels staan gecompileerd in het geheugen. Het toetsen van één patroon kost ongeveer 0,17 µs. Bij 100 regels met elk 10 patronen is dat ongeveer 0,12 ms per verzoek, en alleen als geen enkele regel aanslaat.
-- Een regel op een domein dat niet bij het verzoek hoort, wordt direct overgeslagen.
-- Staan er geen actieve regels, dan doet de module niets.
+- The rules are compiled in memory. Matching a single pattern costs about 0.17 µs. With 100 rules of 10 patterns each, that is about 0.12 ms per request, and only when no rule matches.
+- A rule for a domain that does not belong to the request is skipped immediately.
+- If there are no active rules, the module does nothing.
 
-## Samen met andere regels en modules
+## Together with other rules and modules
 
-- **Bestaande URL Rewrite-regels in `web.config`** blijven gewoon werken. IIS voert ze vóór deze module uit, dus wat daar al wordt tegengehouden, komt hier niet meer langs. Zet de regels over naar BondTrafficControl en haal ze daarna weg uit `web.config`.
-- **40Fingers SEO Redirect** vult deze module aan. Die module richt zich op redirects van oude pagina's en heeft geen blokkades of user-agentfilters. Laat BondTrafficControl **vóór** die module staan in `system.webServer/modules`. Dat gebeurt vanzelf bij de installatie.
+- Existing URL Rewrite rules in `web.config` keep working. IIS runs them before this module, so whatever is already blocked there does not get past to this module. Move the rules to BondTrafficControl and then remove them from `web.config`.
+- **40Fingers SEO Redirect** complements this module. That module focuses on redirects of old pages and has no blocking or user-agent filters. Keep BondTrafficControl before that module in `system.webServer/modules`. This happens automatically during installation.
 
-## Verwijderen
+## Removal
 
-Verwijder de module via **Extensies**. De verwijdering haalt de HttpModule uit `web.config`. De bestanden in `Portals/_default/BondTrafficControl` en `Portals/_default/Logs/BondTrafficControl` blijven staan. Verwijder ze met de hand als je ze niet meer nodig hebt.
+Remove the module via **Extensions**. The removal takes the HttpModule out of `web.config`. The files in `Portals/_default/BondTrafficControl` and `Portals/_default/Logs/BondTrafficControl` remain. Delete them by hand if you no longer need them.
 
-## Ontwikkelen
+## Development
 
-### Projectindeling
+### Project layout
 
-| Map of bestand | Inhoud |
+| Folder or file | Contents |
 |---|---|
-| `Components/TrafficControlModule.cs` | HttpModule: toetst elk verzoek bij `BeginRequest` |
-| `Components/RuleEngine.cs` | Patronen compileren en toetsen, redirects en lussen |
-| `Components/SafetyCheck.cs` | Vangnet |
-| `Components/RuleStore.cs` | Opslag, cache, tellers en testen |
-| `Components/RequestLog.cs` | Logboek per dag |
-| `Components/DefaultRules.cs` | Standaardregels |
-| `Components/Res.cs` | Teksten uit de resx voor de server |
-| `Services/RulesController.cs` | API voor het beheerscherm (alleen superusers) |
-| `view.html`, `js/view.js`, `css/view.css` | Beheerscherm (DNN HTML-module) |
-| `App_LocalResources/` | Teksten |
-| `BondTrafficControl.dnn` | Manifest, inclusief de `web.config`-aanpassing |
+| `Components/TrafficControlModule.cs` | HttpModule: evaluates every request at `BeginRequest` |
+| `Components/RuleEngine.cs` | Compiling and matching patterns, redirects and loops |
+| `Components/SafetyCheck.cs` | Safety net |
+| `Components/RuleStore.cs` | Storage, cache, counters and testing |
+| `Components/RequestLog.cs` | Daily log |
+| `Components/DefaultRules.cs` | Default rules |
+| `Components/Res.cs` | Texts from the resx for the server |
+| `Services/RulesController.cs` | API for the admin screen (superusers only) |
+| `view.html`, `js/view.js`, `css/view.css` | Admin screen (DNN HTML module) |
+| `App_LocalResources/` | Texts |
+| `BondTrafficControl.dnn` | Manifest, including the `web.config` change |
 
 ### API
 
-Alle aanroepen vereisen een superuser. De POST-aanroepen vereisen bovendien het anti-forgery-token.
+All calls require a superuser. The POST calls additionally require the anti-forgery token.
 
-| Methode | Adres | Doel |
+| Method | Address | Purpose |
 |---|---|---|
-| GET | `/API/BondTrafficControl/Rules/Get` | Regels, instellingen en tellers |
-| POST | `/API/BondTrafficControl/Rules/Save` | Opslaan. Geeft 400 met `Errors` als het vangnet of de controle een regel weigert. |
-| POST | `/API/BondTrafficControl/Rules/Test` | Test een adres en user-agent tegen de meegestuurde regels |
-| POST | `/API/BondTrafficControl/Rules/ResetStats` | Tellers op nul |
+| GET | `/API/BondTrafficControl/Rules/Get` | Rules, settings and counters |
+| POST | `/API/BondTrafficControl/Rules/Save` | Save. Returns 400 with `Errors` if the safety net or validation rejects a rule. |
+| POST | `/API/BondTrafficControl/Rules/Test` | Test an address and user-agent against the submitted rules |
+| POST | `/API/BondTrafficControl/Rules/ResetStats` | Reset counters |
 
-### Bouwen
+### Building
 
 ```
 MSBuild.exe BondTrafficControl.csproj /p:Configuration=Release
 ```
 
-Dit maakt `..\packages\BondTrafficControl_<versie>_Install.zip`. Bij een nieuwe versie verhoog je het versienummer in `BondTrafficControl.dnn` en `Properties/AssemblyInfo.cs`, en vul je `ReleaseNotes.txt` aan.
+This creates `..\packages\BondTrafficControl_<version>_Install.zip`. For a new version, raise the version number in `BondTrafficControl.dnn` and `Properties/AssemblyInfo.cs`, and add to `ReleaseNotes.txt`.
 
-De DNN-referenties staan in `_external`.
+The DNN references are in `_external`.
